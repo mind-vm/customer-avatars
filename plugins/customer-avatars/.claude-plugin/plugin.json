@@ -1,0 +1,19 @@
+{
+  "name": "customer-avatars",
+  "displayName": "Customer Avatars",
+  "version": "0.6.0",
+  "description": "Evidence-based virtual customer avatars for product decisions: cold start from desk research, discovery interviews, post-launch deltas, a human decision gate, and walkthroughs of your product in a browser or on the command line.",
+  "author": {
+    "name": "Jürgen Ryannel"
+  },
+  "license": "MIT",
+  "keywords": [
+    "product-discovery",
+    "personas",
+    "customer-research",
+    "jobs-to-be-done",
+    "interviews"
+  ],
+  "repository": "https://github.com/mind-vm/customer-avatars",
+  "homepage": "https://github.com/mind-vm/customer-avatars"
+}

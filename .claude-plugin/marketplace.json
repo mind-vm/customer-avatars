@@ -1,0 +1,14 @@
+{
+  "name": "mind-vm",
+  "owner": {
+    "name": "mind-vm"
+  },
+  "description": "Plugins by mind-vm.",
+  "plugins": [
+    {
+      "name": "customer-avatars",
+      "source": "./plugins/customer-avatars",
+      "description": "Evidence-based virtual customer avatars for product decisions."
+    }
+  ]
+}

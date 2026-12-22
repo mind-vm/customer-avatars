@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Online-Ticket DEMO7K</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; font-size: 10pt; }
+.page { width: 210mm; min-height: 297mm; padding: 14mm 16mm; position: relative; }
+.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0b6e4f; padding-bottom: 4mm; }
+.brand { display: flex; align-items: center; gap: 3mm; font-size: 16pt; font-weight: bold; color: #0b6e4f; }
+.mark { width: 12mm; height: 8mm; border: 2.5px solid #0b6e4f; border-radius: 2mm; display: flex; align-items: center; justify-content: center; font-size: 9pt; }
+.kind { text-align: right; font-size: 13pt; font-weight: bold; }
+.kind small { display: block; font-size: 8.5pt; font-weight: normal; color: #555; }
+.box { border: 1px solid #bbb; border-radius: 2mm; padding: 4mm 5mm; margin-top: 5mm; }
+.grid { display: flex; gap: 6mm; }
+.qr { width: 42mm; height: 42mm; flex: none;
+  background:
+    linear-gradient(90deg, #fff 50%, transparent 50%) 0 0/3mm 3mm,
+    linear-gradient(#fff 50%, transparent 50%) 0 0/5mm 5mm,
+    linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%) 0 0/4mm 4mm,
+    #000; border: 3mm solid #fff; outline: 1px solid #999; position: relative; }
+.qr::before, .qr::after { content: ""; position: absolute; width: 9mm; height: 9mm; border: 2mm solid #000; background: #fff; box-shadow: inset 0 0 0 1.5mm #fff, inset 0 0 0 5mm #000; }
+.qr::before { left: 0; top: 0; } .qr::after { right: 0; top: 0; }
+.kv td { padding: 0.8mm 0; vertical-align: top; }
+.kv td:first-child { color: #666; width: 38mm; }
+h3 { margin: 0 0 2mm; font-size: 11pt; color: #0b6e4f; }
+table.conn { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+table.conn th { text-align: left; background: #eef6f2; padding: 1.5mm 2mm; border-bottom: 1px solid #0b6e4f; }
+table.conn td { padding: 1.5mm 2mm; border-bottom: 1px solid #e2e2e2; }
+.r { text-align: right; }
+.price td { padding: 1mm 0; }
+.price .g td { border-top: 1.5px solid #1a1a1a; font-weight: bold; font-size: 11pt; }
+.fine { font-size: 7.5pt; color: #555; line-height: 1.45; margin-top: 5mm; }
+.demo { position: absolute; bottom: 6mm; left: 0; right: 0; text-align: center; font-size: 7pt; color: #aaa; letter-spacing: 2px; }
+</style></head><body><div class="page">
+<div class="top">
+  <div class="brand"><div class="mark">MB</div>Musterbahn Fernverkehr</div>
+  <div class="kind">Online-Ticket<small>Hin- und R&uuml;ckfahrt &middot; Flexpreis</small></div>
+</div>
+
+<div class="box grid">
+  <div class="qr"></div>
+  <div style="flex:1">
+    <table class="kv">
+      <tr><td>Reisender</td><td><b>EMPLOYEE-01</b></td></tr>
+      <tr><td>Auftragsnummer</td><td><b>DEMO7K</b> (Buchungscode)</td></tr>
+      <tr><td>Strecke</td><td>M&uuml;nchen Hbf &rArr; Hamburg Hbf und zur&uuml;ck</td></tr>
+      <tr><td>Klasse</td><td>2. Klasse, 1 Erwachsener</td></tr>
+      <tr><td>G&uuml;ltigkeit Hinfahrt</td><td>ab 14.09.2026</td></tr>
+      <tr><td>G&uuml;ltigkeit R&uuml;ckfahrt</td><td>ab 16.09.2026</td></tr>
+      <tr><td>Identifizierung</td><td>per Kreditkarte **** 0000 (nicht &uuml;bertragbar)</td></tr>
+      <tr><td>Kunde / Rechnung an</td><td>COMPANY-DEMO-A GmbH, Beispielstra&szlig;e 1, 80331 M&uuml;nchen</td></tr>
+      <tr><td>Kostenstelle (Buchung)</td><td>CC-4711-DEMO</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="box">
+  <h3>Ihre Reiseverbindungen</h3>
+  <table class="conn">
+    <tr><th>Datum</th><th>Halt</th><th>Zeit</th><th>Gleis</th><th>Zug</th><th>Reservierung</th></tr>
+    <tr><td>Mo, 14.09.2026</td><td>M&uuml;nchen Hbf<br>Hamburg Hbf</td><td>ab 07:14<br>an 13:08</td><td>19<br>13</td><td>MX 582</td><td>Wg. 7, Pl. 45 (Fenster)</td></tr>
+    <tr><td>Mi, 16.09.2026</td><td>Hamburg Hbf<br>M&uuml;nchen Hbf</td><td>ab 16:24<br>an 22:17</td><td>14<br>21</td><td>MX 591</td><td>Wg. 6, Pl. 61 (Gang)</td></tr>
+  </table>
+  <div class="fine">Fahrzeit je Richtung ca. 5 Std. 54 Min., ohne Umstieg. Flexpreis: freie Zugwahl am Geltungstag, kostenfrei stornierbar bis 1 Tag vor dem 1. Geltungstag.</div>
+</div>
+
+<div class="box grid">
+  <div style="flex:1">
+    <h3>Rechnung / Preis&uuml;bersicht</h3>
+    <table class="kv">
+      <tr><td>Rechnungsnummer</td><td>MB-R-2026-0918273</td></tr>
+      <tr><td>Rechnungsdatum</td><td>02.09.2026 (Buchungsdatum)</td></tr>
+      <tr><td>Leistungsdatum</td><td>14.09.2026 und 16.09.2026</td></tr>
+      <tr><td>Zahlungsart</td><td>Kreditkarte VISA **** 0000</td></tr>
+    </table>
+  </div>
+  <div style="width:78mm">
+    <table class="price" style="width:100%">
+      <tr><td>Hinfahrt Flexpreis 2. Kl.</td><td class="r">81,90 &euro;</td></tr>
+      <tr><td>R&uuml;ckfahrt Flexpreis 2. Kl.</td><td class="r">81,90 &euro;</td></tr>
+      <tr><td>2 x Sitzplatzreservierung</td><td class="r">16,00 &euro;</td></tr>
+      <tr class="g"><td>Summe (brutto)</td><td class="r">179,80 &euro;</td></tr>
+      <tr><td>enth. 7 % MwSt. (D)</td><td class="r">11,76 &euro;</td></tr>
+      <tr><td>Netto</td><td class="r">168,04 &euro;</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="fine">Dieses Online-Ticket ist zusammen mit dem Identifizierungsmittel vorzuzeigen. Es gilt als Rechnung im Sinne des UStG.<br>
+Musterbahn Fernverkehr AG (fiktiv) &middot; Beispielplatz 1 &middot; 60000 Frankfurt am Main &middot; USt-IdNr.: DE000000000 &middot; Registergericht: Amtsgericht Frankfurt, HRB 00000</div>
+<div class="demo">DEMO / SAMPLE &ndash; fictional document, not a valid ticket</div>
+</div></body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Receipt photo</title>
+<style>
+html, body { margin: 0; padding: 0; width: 1000px; height: 1400px; overflow: hidden; }
+body {
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,0.05) 0 3px, rgba(255,255,255,0.03) 3px 9px, rgba(0,0,0,0.04) 9px 14px),
+    repeating-linear-gradient(88deg, #7a5230 0 60px, #845a36 60px 130px, #6f4a2b 130px 190px);
+  font-family: "Courier New", Courier, monospace;
+}
+.light { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 30%, rgba(255,240,210,0.30), rgba(0,0,0,0.35) 80%); }
+.stage { position: absolute; left: 0; top: 0; width: 1000px; height: 1400px; perspective: 1600px; }
+.receipt {
+  position: absolute; left: 250px; top: 70px; width: 480px;
+  background: linear-gradient(180deg, #fbfaf6 0%, #f4f2ec 60%, #efece4 100%);
+  padding: 34px 34px 50px; color: #2b2b2b; font-size: 17px; line-height: 1.38;
+  transform: rotateX(14deg) rotateZ(-3.5deg) rotateY(-4deg);
+  transform-origin: 50% 0%;
+  box-shadow: 14px 22px 30px rgba(0,0,0,0.45), 0 0 2px rgba(0,0,0,0.3);
+  clip-path: polygon(0 0, 100% 0, 100% 99%, 96% 100%, 92% 99%, 88% 100%, 84% 99%, 80% 100%, 76% 99%, 72% 100%, 68% 99%, 64% 100%, 60% 99%, 56% 100%, 52% 99%, 48% 100%, 44% 99%, 40% 100%, 36% 99%, 32% 100%, 28% 99%, 24% 100%, 20% 99%, 16% 100%, 12% 99%, 8% 100%, 4% 99%, 0 100%);
+}
+.receipt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0) 70%); pointer-events: none; }
+.c { text-align: center; }
+.b { font-weight: bold; }
+.big { font-size: 22px; }
+.l { display: flex; justify-content: space-between; }
+.hr { border-top: 2px dashed #666; margin: 8px 0; }
+.small { font-size: 13px; color: #444; }
+.hand { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; color: #1d3a8a; font-size: 25px; transform: rotate(-4deg); margin-top: 10px; }
+.hand2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; color: #1d3a8a; font-size: 22px; transform: rotate(-2deg); }
+.fork { position: absolute; right: 40px; top: 300px; width: 26px; height: 520px; background: linear-gradient(90deg,#9a9a9a,#e8e8e8,#8a8a8a); border-radius: 13px; transform: rotate(8deg); box-shadow: 8px 10px 14px rgba(0,0,0,.4); }
+.cup { position: absolute; left: -90px; top: 900px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, #3b2412 0 45%, #f1efe9 46% 60%, #dcd9d2 61% 66%, rgba(0,0,0,0) 67%); box-shadow: 12px 16px 26px rgba(0,0,0,.45); }
+.demo { position: absolute; right: 16px; bottom: 10px; font-family: Arial, sans-serif; font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 2px; }
+</style></head><body>
+<div class="light"></div>
+<div class="cup"></div>
+<div class="fork"></div>
+<div class="stage"><div class="receipt">
+  <div class="c b big">ZUR ALTEN MUSTERWERFT</div>
+  <div class="c">Fischrestaurant &amp; Bar (fiktiv)</div>
+  <div class="c">Beispielufer 7 &middot; 20459 Hamburg</div>
+  <div class="c">Tel. 040 / 000 000 00</div>
+  <div class="c small">St.-Nr. 00/000/00000 &middot; USt-IdNr. DE000000000</div>
+  <div class="hr"></div>
+  <div class="l"><span>Rechnung Nr. 2026-18342</span><span>Tisch 7</span></div>
+  <div class="l"><span>15.09.2026</span><span>20:41 Uhr</span></div>
+  <div class="l"><span>Bedienung: Kellner 03</span><span>Gaeste: 2</span></div>
+  <div class="hr"></div>
+  <div class="l"><span>1 Labskaus Hausart</span><span>18,90 A</span></div>
+  <div class="l"><span>1 Hamburger Pannfisch</span><span>21,50 A</span></div>
+  <div class="l"><span>1 Apfelschorle 0,4l</span><span>3,90 B</span></div>
+  <div class="l"><span>1 Pils vom Fass 0,3l</span><span>4,20 B</span></div>
+  <div class="hr"></div>
+  <div class="l b big"><span>SUMME EUR</span><span>48,50</span></div>
+  <div class="hr"></div>
+  <div class="l small"><span>A  7% MwSt  Netto 37,76</span><span>MwSt 2,64</span></div>
+  <div class="l small"><span>B 19% MwSt  Netto  6,81</span><span>MwSt 1,29</span></div>
+  <div class="l small"><span>Netto gesamt 44,57</span><span>MwSt ges. 3,93</span></div>
+  <div class="hr"></div>
+  <div class="l"><span>Gegeben: EC-Karte</span><span>48,50</span></div>
+  <div class="small">Kartenzahlung girocard **** 0000</div>
+  <div class="small">TSE-Seriennr.: 0000DEMO0000</div>
+  <div class="small">TSE-Start: 2026-09-15T20:41:02</div>
+  <div class="small">TSE-Signatur-Zaehler: 000123</div>
+  <div class="hr"></div>
+  <div class="c">Vielen Dank fuer Ihren Besuch!</div>
+  <div class="hand">+ Trinkgeld 4,50 &euro; (bar)</div>
+  <div class="hand2">&nbsp;&nbsp;Gesamt 53,00 &euro; &nbsp;&nbsp;<span style="font-size:18px">K.03</span></div>
+  <div class="c small" style="margin-top:12px;color:#999">DEMO / SAMPLE</div>
+</div></div>
+<div class="demo">DEMO / SAMPLE</div>
+</body></html>

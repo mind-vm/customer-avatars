@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripLedger Demo – Sign in</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; }
+  .card { max-width: 360px; margin: 10vh auto; background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  label { display: block; margin-top: 12px; font-size: 14px; }
+  input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+  button { margin-top: 20px; width: 100%; padding: 10px; background: #2d5bd7; color: #fff; border: 0; border-radius: 4px; }
+  .err { color: #b00020; margin-top: 12px; }
+  footer { text-align: center; color: #888; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>TripLedger</h1>
+  <p>Business travel from booking to expense report.</p>
+  <form id="login">
+    <label>Email <input id="email" type="email" autocomplete="username"></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+    <button type="submit">Sign in</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+<footer>DEMO – test site for the customer-avatar walkthrough</footer>
+<script>
+  const users = { "booker@demo.test": "demo-booker-1", "controller@demo.test": "demo-controller-1" };
+  document.getElementById("login").addEventListener("submit", e => {
+    e.preventDefault();
+    const u = document.getElementById("email").value.trim();
+    const p = document.getElementById("password").value;
+    if (users[u] === p) { sessionStorage.setItem("user", u); location.href = "app.html"; }
+    else document.getElementById("err").textContent = "Wrong email or password.";
+  });
+</script>
+</body>
+</html>

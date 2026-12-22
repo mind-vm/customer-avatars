@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripLedger Demo – Expense report</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; }
+  header { background: #2d5bd7; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; }
+  header a { color: #fff; margin-left: 16px; }
+  main { max-width: 720px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 8px; }
+  label { display: block; margin-top: 12px; font-size: 14px; }
+  input, select { padding: 6px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; font-size: 14px; }
+  button { margin-top: 16px; padding: 8px 14px; }
+  .msg { margin-top: 12px; }
+  .err { color: #b00020; }
+  .ok { color: #1b7f3b; }
+  footer { text-align: center; color: #888; font-size: 12px; margin: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>TripLedger</strong>
+  <nav><a href="#">Trips</a><a href="#">Expense reports</a><a href="#">Approvals</a><a href="index.html">Sign out</a></nav>
+</header>
+<main>
+  <h2>New expense report</h2>
+  <p id="who"></p>
+  <label>Trip <select id="trip">
+    <option value="">– choose trip –</option>
+    <option>Hamburg, customer visit, 2026-09-14 – 2026-09-15</option>
+    <option>Munich, trade fair, 2026-09-21 – 2026-09-23</option>
+  </select></label>
+
+  <label>Cost center <select id="cc"><option value="">– choose cost center –</option><option>4100 Sales</option><option>4200 Service</option><option>4300 Engineering</option></select></label>
+
+  <h3>Receipts</h3>
+  <label>Upload receipt (PDF or photo) <input id="file" type="file" accept="application/pdf,image/*"></label>
+  <label>Amount (EUR) <input id="amount" type="number" step="0.01"></label>
+  <label>Category <select id="cat"><option>Hotel</option><option>Train</option><option>Meals</option><option>Taxi</option></select></label>
+  <button id="add">Add receipt</button>
+  <div class="msg" id="msg"></div>
+
+  <table><thead><tr><th>File</th><th>Category</th><th>Amount</th></tr></thead><tbody id="rows"></tbody></table>
+  <p><strong>Total: <span id="total">0.00</span> EUR</strong></p>
+
+  <button id="submit">Submit for approval</button>
+  <div class="msg" id="submitmsg"></div>
+</main>
+<footer>DEMO – test site for the customer-avatar walkthrough</footer>
+<script>
+  const user = sessionStorage.getItem("user");
+  if (!user) location.href = "index.html";
+  document.getElementById("who").textContent = "Signed in as " + user;
+  let total = 0, count = 0;
+  const msg = (id, text, cls) => { const el = document.getElementById(id); el.textContent = text; el.className = "msg " + cls; };
+  document.getElementById("add").addEventListener("click", () => {
+    const f = document.getElementById("file").files[0];
+    const amount = parseFloat(document.getElementById("amount").value);
+    if (!f) return msg("msg", "Please choose a file.", "err");
+    if (!/\.(pdf|png|jpe?g)$/i.test(f.name)) return msg("msg", "This file type isn't supported. Please upload a PDF or a photo.", "err");
+    if (!(amount > 0)) return msg("msg", "Please enter the amount.", "err");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${f.name}</td><td>${document.getElementById("cat").value}</td><td>${amount.toFixed(2)}</td>`;
+    document.getElementById("rows").appendChild(tr);
+    total += amount; count++;
+    document.getElementById("total").textContent = total.toFixed(2);
+    document.getElementById("file").value = ""; document.getElementById("amount").value = "";
+    msg("msg", "Receipt added.", "ok");
+  });
+  document.getElementById("submit").addEventListener("click", () => {
+    if (!document.getElementById("trip").value) return msg("submitmsg", "Please choose a trip.", "err");
+    if (!document.getElementById("cc").value) return msg("submitmsg", "Please choose a cost center.", "err");
+    if (!count) return msg("submitmsg", "Add at least one receipt.", "err");
+    msg("submitmsg", "Submitted. Your manager will be notified by email.", "ok");
+  });
+</script>
+</body>
+</html>
